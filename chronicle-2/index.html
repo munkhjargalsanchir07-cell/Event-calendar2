@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<meta name="description" content="Chronicle — explore the events that shaped human history.">
+<title>Chronicle — History, remembered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CHRONICLE<small>THE HUMAN STORY</small></span></a>
+    <div class="side-label">DISCOVER</div>
+    <button class="nav-link active" data-view="today"><span>◷</span> Today in history</button>
+    <button class="nav-link" data-view="calendar"><span>▦</span> Calendar</button>
+    <button class="nav-link" data-view="timeline"><span>↕</span> Timeline</button>
+    <button class="nav-link" data-view="explore"><span>⌕</span> Explore events</button>
+    <div class="side-label spaced">COLLECTIONS</div>
+    <button class="nav-link" data-category="Politics"><i class="dot politics"></i> Politics & society</button>
+    <button class="nav-link" data-category="War"><i class="dot war"></i> Wars & revolutions</button>
+    <button class="nav-link" data-category="Science"><i class="dot science"></i> Science & discovery</button>
+    <button class="nav-link" data-category="Culture"><i class="dot culture"></i> Culture & arts</button>
+    <button class="nav-link" data-category="Mongolia"><i class="dot mongolia"></i> Mongolian history</button>
+    <div class="sidebar-bottom"><div class="mini-note">“The past is never dead. It's not even past.”</div><span>— William Faulkner</span><div class="side-foot">CHRONICLE • VERSION 2.0</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">ARCHIVE <span>/</span> <b id="crumbLabel">TODAY IN HISTORY</b></div>
+      <div class="top-actions"><button class="icon-btn" id="savedToggle" title="Saved events">☆ <span id="savedCount">0</span></button><button class="avatar" title="Local profile">H</button></div>
+    </header>
+    <section class="hero" id="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> YOUR DAILY WINDOW INTO THE PAST</div><h1>History doesn't<br><em>happen once.</em></h1><p>Explore the moments, people, and turning points that shaped the world we live in.</p></div>
+      <div class="hero-date"><span id="heroWeekday">TODAY</span><strong id="heroDay">10</strong><span id="heroMonth">DECEMBER</span><small id="heroYear"></small></div>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    </section>
+    <section class="toolbar">
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Search events, people, places, years…" autocomplete="off"><kbd>/</kbd></div>
+      <div class="toolbar-right"><select id="sortSelect" aria-label="Sort events"><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select><button class="primary-btn" id="addEventBtn">＋ Add event</button></div>
+    </section>
+    <section id="content" class="content"></section>
+    <footer><span>CHRONICLE</span><span>History is a conversation across time.</span><span>BUILT FOR THE CURIOUS</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="eventModal" aria-hidden="true"><div class="modal"><button class="close-btn" data-close>×</button><div class="modal-kicker" id="modalKicker">EVENT DETAILS</div><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div><p id="modalDescription"></p><div class="modal-source" id="modalSource"></div><div class="modal-actions"><button class="secondary-btn" id="modalSave">☆ Save event</button><a class="primary-btn" id="sourceLink" target="_blank" rel="noopener">Read source ↗</a></div></div></div>
+<div class="modal-backdrop" id="addModal" aria-hidden="true"><form class="modal add-form" id="eventForm"><button type="button" class="close-btn" data-close>×</button><div class="modal-kicker">CONTRIBUTE TO THE ARCHIVE</div><h2>Add an event</h2><label>Event title<input required name="title" maxlength="100" placeholder="e.g. First human in space"></label><div class="form-grid"><label>Year<input required name="year" type="number" min="-5000" max="2100" placeholder="1961"></label><label>Date<input required name="date" type="date"></label></div><label>Category<select name="category"><option>Politics</option><option>War</option><option>Science</option><option>Culture</option><option>Mongolia</option></select></label><label>Location<input name="location" placeholder="Country, city, or region"></label><label>Short description<textarea required name="description" rows="4" maxlength="600" placeholder="What happened, and why does it matter?"></textarea></label><label>Source URL<input name="source" type="url" placeholder="https://…"></label><button class="primary-btn full-btn" type="submit">Save to my archive</button><p class="form-hint">Your custom events are saved in this browser using local storage.</p></form></div>
+<script src="app.js"></script>
+</body></html>
